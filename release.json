@@ -1,0 +1,13 @@
+{
+  "version": "0.0.3",
+  "name": "Shrek Movie",
+  "target": "ShrekMovieRecomp",
+  "repository": "mstan/ShrekGBAVideoRecomp",
+  "default_variant": "usa",
+  "variants": {
+    "usa": {
+      "rom_sha1": "2dedea86ec289a0e31089299613d9f74cca03609",
+      "config": "game.toml"
+    }
+  }
+}

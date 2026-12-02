@@ -70,43 +70,38 @@ Save states use **Shift+F1–F9** to save and **F1–F9** to load.
 
 ## Building from source
 
-**Windows prerequisites:** CMake 3.20+, Ninja, an MSYS2 MinGW64 compiler, and
-SDL2.
+Initialize the pinned engine, front end and their nested dependencies:
 
-```powershell
+```sh
 git clone --recurse-submodules https://github.com/mstan/ShrekGBAVideoRecomp.git
 cd ShrekGBAVideoRecomp
-
-cmake -S gbarecomp -B gbarecomp/build -G Ninja
-cmake --build gbarecomp/build --target gba_recompile
-
-# Generate the ignored ROM translation and recompiled BIOS output.
-pwsh tools/regen.ps1
-
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target ShrekMovieRecomp
 ```
 
-The generated translation unit is large; expect the first build to take a
-while.
+Use Python 3.11+, CMake, Ninja, a C++20 compiler and SDL2/OpenGL development
+libraries. Windows builds use the MSYS2 MinGW64 toolchain. The engine's shared
+entry point validates the original inputs and pins, then generates guest code
+inside the build tree and builds the title:
 
-## Playback validation
-
-The headless smoke route runs 600 frames, validates static coverage and Matrix
-mapping, and captures a screenshot:
-
-```powershell
-pwsh tools/test-playback.ps1
+```sh
+python gbarecomp/tools/consumer_build.py --project-root . --rom <original.gba> --bios <gba_bios.bin> --build-dir build --profile quick --jobs 2
 ```
 
-The opt-in complete-film route is:
+Supply the supported original ROM listed in `baserom.md` or the title config.
+The original file remains unchanged. The engine selects its native execution
+and rendering paths by default; LLE is a separate named engine build.
 
-```powershell
-pwsh tools/test-full-movie.ps1
+To create a distributable from the default branch, use the shared release
+build and packager:
+
+```sh
+python gbarecomp/tools/consumer_build.py --project-root . --rom <original.gba> --bios <gba_bios.bin> --build-dir build-release --profile release --package --jobs 2
 ```
 
-The long route represents roughly the duration of the film at 60 GBA frames per
-second and is intentionally excluded from routine regression runs.
+Packaging checks the release profile and stages the shared runtime, front end,
+licenses and title-owned data described by `release.json`. Original inputs,
+ROM-derived source, saves, caches and local paths stay out of the package.
+
+
 
 ## License
 
