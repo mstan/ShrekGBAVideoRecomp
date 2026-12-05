@@ -61,10 +61,10 @@ your local ROM and BIOS selections after the first launch.
 | GBA button | Keyboard |
 |---|---|
 | D-Pad | Arrow keys |
-| A / B | Z / X |
-| L / R | A / S |
+| A / B | X / Z |
+| L / R | C / V |
 | Start | Enter |
-| Select | Backspace |
+| Select | Right Shift |
 
 Save states use **Shift+F1–F9** to save and **F1–F9** to load.
 
